@@ -38,3 +38,8 @@ Install it from the browser's "Install app" (desktop) or Safari's "Add to Home S
 No market cap, translation, sentiment, policy rates or calendar (no free source); TOPIX is not retrieved.
 Personal use only; unofficial APIs can break at any time. Failures show STALE or UNAVAILABLE, never sample numbers.
 Set `TERMINAL_MOCK=1` in `.env.local` to run offline on sample data. Add tickers only in `src/config/markets.ts`.
+
+## 上場会社一覧 / Company list
+
+`src/data/companies.json`（会社名とコードのみ）は `python3 scripts/companies.py` で作り直します。パキスタンはPSX公式サイト、日本とイギリスはYahoo Financeから取得しています。上場の変化は自動では反映されません。
+Regenerate with `python3 scripts/companies.py`; new listings do not appear until you do.

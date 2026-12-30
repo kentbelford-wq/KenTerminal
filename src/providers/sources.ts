@@ -54,7 +54,7 @@ export function parsePsx(json: unknown): Bar[] {
 }
 
 const psxBars = async (s: string) => parsePsx(await (await get(`https://dps.psx.com.pk/timeseries/eod/${psxSymbol(s)}`)).json());
-const yahooBars = async (x: Instrument, range: string, interval: string) => {
+export const yahooBars = async (x: Instrument, range: string, interval: string) => {
   const y = yahooSymbol(x);
   if (!y) throw new Error("no free source");
   return parseYahoo(await (await get(`https://query1.finance.yahoo.com/v8/finance/chart/${encodeURIComponent(y)}?range=${range}&interval=${interval}`)).json());

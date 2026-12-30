@@ -11,7 +11,7 @@ import { Badge, Panel } from "./ui";
 
 const compact = (v: number | null) => (v === null ? "—" : v.toLocaleString("en-US", { notation: "compact", maximumFractionDigits: 1 }));
 
-export function ChartPane({ symbols, info, onCloseCompare }: { symbols: string[]; info?: Fundamentals; onCloseCompare: () => void }) {
+export function ChartPane({ symbols, names, info, onCloseCompare }: { symbols: string[]; names: Record<string, string>; info?: Fundamentals; onCloseCompare: () => void }) {
   const { t, lang } = useI18n();
   const el = useRef<HTMLDivElement>(null);
   const [tf, setTf] = useState<Timeframe>("3M");
@@ -76,9 +76,10 @@ export function ChartPane({ symbols, info, onCloseCompare }: { symbols: string[]
     };
   }, [key, tf, kind, lang]);
 
-  const title = symbols.map((s) => `${s} ${findInstrument(s)?.name[lang] ?? ""}`).join("  vs  ");
+  const title = symbols.map((s) => `${s.split(":").at(-1)} ${findInstrument(s)?.name[lang] ?? names[s] ?? ""}`).join("  vs  ");
   return (
     <Panel
+      id="chart"
       className="h-[30rem]"
       title={`${t.chart}: ${title}`}
       extra={<>

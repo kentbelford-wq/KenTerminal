@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { COUNTRIES, findInstrument } from "@/config/markets";
 import { allowNews, inScope } from "@/lib/filters";
+import { companyInstrument } from "@/providers/companies";
 import { getFundamentals } from "@/providers/fundamentals";
 import { getFx, getHistory, getNews, getQuotes, isMock } from "@/providers";
 import { POLICY, TIMEFRAMES, mockCalendar, type Timeframe } from "@/providers/mock";
@@ -9,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 const Query = z.object({
   country: z.enum(["ALL", ...COUNTRIES]).default("ALL"),
-  symbol: z.string().refine((s) => !!findInstrument(s), "symbol not in PK/JP/UK allowlist").optional(),
+  symbol: z.string().refine((s) => !!(findInstrument(s) ?? companyInstrument(s)), "symbol not in PK/JP/UK allowlist").optional(),
   tf: z.enum(TIMEFRAMES as [string, ...string[]]).default("3M"),
 });
 
@@ -19,8 +20,8 @@ export async function GET(req: Request) {
   const { country, symbol, tf } = parsed.data;
 
   if (symbol) {
-    const s = findInstrument(symbol)!.symbol;
-    return Response.json({ symbol: s, ...(await getHistory(s, tf as Timeframe)) });
+    const x = (findInstrument(symbol) ?? companyInstrument(symbol))!;
+    return Response.json({ symbol: x.symbol, ...(await getHistory(x, tf as Timeframe)) });
   }
 
   const [raw, fx, news, fundamentals] = await Promise.all([getQuotes(), getFx(), getNews(), getFundamentals()]);

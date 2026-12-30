@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useI18n } from "@/i18n";
 import { parseCommand, type Command } from "@/lib/command";
 
-export function CommandBar({ onCommand }: { onCommand: (c: Command) => void }) {
+export function CommandBar({ onCommand, onSearch }: { onCommand: (c: Command) => void; onSearch: (q: string) => void }) {
   const { t } = useI18n();
   const ref = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState("");
@@ -28,6 +28,13 @@ export function CommandBar({ onCommand }: { onCommand: (c: Command) => void }) {
         e.preventDefault();
         if (!value.trim()) return;
         const c = parseCommand(value);
+        // anything that is not a command is a company search across the full list
+        if (c.type === "error" && c.code === "unknownCommand") {
+          setError(undefined);
+          onSearch(value.trim());
+          ref.current?.blur();
+          return;
+        }
         setError(c.type === "error" ? c : undefined);
         if (c.type !== "error") {
           onCommand(c);

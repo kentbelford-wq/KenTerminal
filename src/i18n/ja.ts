@@ -21,6 +21,7 @@ export const ja: Dict = {
   "USD/PKR": "1ドル→ルピー", "USD/JPY": "1ドル→円", "GBP/USD": "1ポンド→ドル", "GBP/JPY": "1ポンド→円", "PKR/JPY": "1ルピー→円",
   tf1D: "1日", tf1W: "1週間", tf1M: "1か月", tf3M: "3か月", tf1Y: "1年", tf5Y: "5年",
   today: "今の市場", up: "上昇", down: "下落", flat: "変わらず", noData: "いまは取得できません",
+  directory: "全上場企業", directorySearch: "会社名・コードで全社検索", hits: "件", prev: "前へ", next: "次へ",
   help: "使い方", close: "閉じる",
   help1: "会社の一覧で行をタップすると、チャートが表示されます。",
   help2: "緑は前の日より値上がり、赤は値下がりです。",

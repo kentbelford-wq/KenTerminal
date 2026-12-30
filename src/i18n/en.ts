@@ -20,6 +20,7 @@ export const en = {
   "USD/PKR": "US$ → rupee", "USD/JPY": "US$ → yen", "GBP/USD": "pound → US$", "GBP/JPY": "pound → yen", "PKR/JPY": "rupee → yen",
   tf1D: "1D", tf1W: "1W", tf1M: "1M", tf3M: "3M", tf1Y: "1Y", tf5Y: "5Y",
   today: "Markets at a glance", up: "Up", down: "Down", flat: "Unchanged", noData: "Not available now",
+  directory: "All listed companies", directorySearch: "Search all by name or code", hits: "results", prev: "Previous", next: "Next",
   help: "How to use", close: "Close",
   help1: "Tap a row in the company list to see its chart.",
   help2: "Green means up from the previous close, red means down.",

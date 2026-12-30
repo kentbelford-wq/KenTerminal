@@ -1,4 +1,4 @@
-import { findInstrument } from "@/config/markets";
+import type { Instrument } from "@/config/markets";
 import { allowNews, allowQuotes } from "@/lib/filters";
 import { createFeed } from "./live";
 import { barsShown, mockFx, mockHistory, mockNews, mockQuotes, WARMUP, type Bar, type Timeframe } from "./mock";
@@ -21,12 +21,11 @@ export async function getNews() {
 }
 
 const loaders = new Map<string, () => Promise<Feed<Bar>>>();
-export async function getHistory(symbol: string, tf: Timeframe) {
-  const x = findInstrument(symbol)!;
-  const key = `${x.symbol}:${tf}`;
+export async function getHistory(x: Instrument, tf: Timeframe) {
+  const key = `${x.country}:${x.symbol}:${tf}`;
   let load = loaders.get(key);
   if (!load) {
-    const price = mockQuotes().find((q) => q.symbol === x.symbol)!.price;
+    const price = mockQuotes().find((q) => q.symbol === x.symbol)?.price ?? 100;
     load = createFeed(async () => ({ data: await loadHistory(x, tf) }), () => mockHistory(x.symbol, tf, price));
     loaders.set(key, load);
   }

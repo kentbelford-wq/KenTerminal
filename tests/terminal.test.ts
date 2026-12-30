@@ -5,6 +5,7 @@ import { allowNews, allowQuotes } from "@/lib/filters";
 import { convert, type Rates } from "@/lib/money";
 import { rebase, sma } from "@/lib/series";
 import { createFeed } from "@/providers/live";
+import { companyInstrument, counts, searchCompanies } from "@/providers/companies";
 import { parseFundamentals } from "@/providers/fundamentals";
 import { fxFrom, parsePsx, parseRss, parseTdnet, parseYahoo, toQuote, fresh } from "@/providers/sources";
 import { findInstrument } from "@/config/markets";
@@ -111,5 +112,18 @@ describe("helpers", () => {
   it("sma and rebase", () => {
     expect(sma([1, 2, 3, 4], 2)).toEqual([null, 1.5, 2.5, 3.5]);
     expect(rebase([50, 100], 0)).toEqual([100, 200]);
+  });
+});
+
+describe("company directory", () => {
+  it("holds the three markets and finds companies by name or code", () => {
+    expect(counts.PK).toBeGreaterThan(400);
+    expect(counts.JP).toBeGreaterThan(3000);
+    expect(counts.UK).toBeGreaterThan(1000);
+    expect(searchCompanies("JP", "日立製作所", 0).rows[0]!.symbol).toBe("6501");
+    expect(searchCompanies("PK", "786", 0).rows[0]!.symbol).toBe("786");
+    expect(searchCompanies("ALL", "", 1).rows).toHaveLength(20);
+    expect(companyInstrument("JP:6501")?.currency).toBe("JPY");
+    expect(companyInstrument("US:AAPL")).toBeUndefined();
   });
 });
