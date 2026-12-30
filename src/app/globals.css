@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@theme {
+  --color-term: #06080b; --color-panel: #0c1016; --color-line: #1d2633; --color-ink: #d7dee8; --color-dim: #7d8a9c;
+  --color-amber: #ffb000; --color-cyan: #22d3ee; --color-up: #10d98a; --color-down: #ff4d5e;
+  --font-mono: ui-monospace, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", "SF Mono", Menlo, Consolas, "Noto Sans Mono CJK JP", monospace;
+}
+body { background: radial-gradient(1200px 500px at 50% -10%, #14233a 0%, var(--color-term) 70%) fixed var(--color-term); color: var(--color-ink); font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 14px; line-height: 1.6; }
+button, select, input { font: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 1px solid var(--color-amber); }
+select, input { background: var(--color-panel); border: 1px solid var(--color-line); padding: 2px 6px; }
